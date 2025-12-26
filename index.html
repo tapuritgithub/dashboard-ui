@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Improved Dashboard UI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ================== GLOBAL ================== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+:root{
+ --bg:#F3EFED;
+ --white:#FFFFFF;
+ --card:#FFFFFF;
+ --pink:#E84167;
+ --text:#2C2C2C;
+ --muted:#807E7C;
+ --border:#DDD6D2;
+ --soft-shadow:0px 4px 12px rgba(0,0,0,0.05);
+}
+body{background:var(--bg);display:flex;color:var(--text);}
+
+/* ================== SIDEBAR ================== */
+.sidebar{
+ width:250px;height:100vh;background:var(--card);
+ padding:32px 26px;border-right:1px solid var(--border);
+ position:sticky;top:0;
+}
+.logo{
+ width:44px;height:44px;background:var(--text);color:var(--white);
+ border-radius:14px;display:flex;justify-content:center;align-items:center;
+ font-size:20px;font-weight:700;margin-bottom:32px;
+}
+
+.section-label{color:var(--muted);font-size:13px;font-weight:600;margin-top:20px;margin-bottom:12px;}
+
+.menu-item{
+ display:flex;align-items:center;gap:10px;padding:12px 12px;margin-bottom:6px;
+ border-radius:12px;font-size:15px;font-weight:500;color:var(--text);
+ transition:0.25s;cursor:pointer;
+}
+.menu-item i{width:18px;}
+.menu-item:hover,
+.menu-item.active{
+ background:var(--pink);
+ color:white;
+ box-shadow:var(--soft-shadow);
+ transform:translateX(3px);
+}
+
+/* ================== MAIN ================== */
+.main{flex:1;padding:34px 42px;}
+
+/* TOPBAR */
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:28px;
+}
+.search{
+ width:360px;padding:12px 18px;border:1px solid var(--border);
+ border-radius:14px;background:var(--white);color:var(--text);
+ font-size:15px;
+}
+.search:focus{outline:none;border-color:var(--pink);}
+.top-right{display:flex;gap:22px;align-items:center;}
+.top-right i{font-size:20px;}
+.avatar{width:42px;height:42px;border-radius:50%;}
+
+/* PAGE TITLE */
+.page-title{
+ font-size:28px;font-weight:700;margin-bottom:22px;
+ letter-spacing:-0.5px;
+}
+
+/* USER TABS */
+.user-tabs{display:flex;gap:14px;margin-bottom:18px;}
+.tab{
+ background:var(--white);padding:8px 16px;border:1px solid var(--border);
+ border-radius:22px;font-size:15px;font-weight:500;
+ display:flex;align-items:center;gap:8px;cursor:pointer;
+ transition:0.25s;
+}
+.tab.active,
+.tab:hover{background:var(--pink);color:white;box-shadow:var(--soft-shadow);}
+
+/* ================== REVENUE CARD ================== */
+.revenue-card{
+ background:var(--card);padding:34px;border-radius:28px;
+ border:1px solid var(--border);display:flex;
+ justify-content:space-between;box-shadow:var(--soft-shadow);
+ margin-bottom:30px;
+}
+.label{color:var(--muted);font-size:15px;margin-bottom:6px;}
+.revenue-row{display:flex;align-items:center;gap:14px;margin-top:6px;}
+.revenue{font-size:44px;font-weight:700;letter-spacing:-1px;}
+.subtext{color:var(--muted);margin-top:8px;font-size:14px;}
+
+.pill{
+ font-size:15px;font-weight:600;padding:6px 12px;border-radius:14px;color:white;
+}
+.green{background:#1EB178;}
+.pinkb{background:var(--pink);}
+
+/* Small Stats */
+.small-stats{display:flex;gap:16px;}
+.small-box{
+ background:#faf8f7;padding:16px 18px;border-radius:20px;min-width:140px;
+ border:1px solid var(--border);
+}
+.small-box h2{font-size:24px;font-weight:700;margin-top:6px;letter-spacing:-1px;}
+.pink-txt{color:var(--pink);font-weight:700;}
+
+/* ================== PLATFORM CARDS ================== */
+.platform-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:24px;margin-top:10px;
+}
+.pf-card{
+ background:var(--white);padding:22px 20px;
+ border-radius:24px;border:1px solid var(--border);
+ box-shadow:var(--soft-shadow);
+}
+.platform-title{font-weight:600;margin-bottom:6px;font-size:15px;}
+.money{font-size:22px;font-weight:700;margin-bottom:14px;}
+
+/* Charts */
+canvas{width:100%!important;height:110px!important;}
+
+/* ================== END ================== */
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+ <div class="logo">C</div>
+ <h3 class="section-label">Goals</h3>
+ <div class="menu-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+ <div class="menu-item"><i class="fa-regular fa-star"></i> Starred</div>
+ <div class="menu-item"><i class="fa-regular fa-clock"></i> Recent</div>
+ <div class="menu-item"><i class="fa-solid fa-bullseye"></i> Sales list</div>
+
+ <h3 class="section-label">Reports</h3>
+ <div class="menu-item"><i class="fa-regular fa-folder"></i> New report</div>
+ <div class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> Deal duration</div>
+ <div class="menu-item"><i class="fa-regular fa-envelope"></i> Emails received</div>
+ <div class="menu-item"><i class="fa-solid fa-chart-simple"></i> Analytics</div>
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+ <input class="search" placeholder="Try searching ‘insights’...">
+ <div class="top-right">
+   <i class="fa-regular fa-bell"></i>
+   <img src="https://i.pravatar.cc/40" class="avatar">
+ </div>
+</header>
+
+<div class="page-title">New report</div>
+
+<div class="user-tabs">
+ <span class="tab active"><img src="https://i.pravatar.cc/30?img=6"> Armin A</span>
+ <span class="tab"><img src="https://i.pravatar.cc/30?img=7"> Eren Y</span>
+ <span class="tab"><img src="https://i.pravatar.cc/30?img=8"> Mikasa A</span>
+</div>
+
+<div class="revenue-card">
+ <div>
+   <div class="label">Revenue</div>
+   <div class="revenue-row">
+     <h1 class="revenue">$528,976.82</h1>
+     <span class="pill green">+7.9%</span>
+     <span class="pill pinkb">$27,336.00</span>
+   </div>
+   <div class="subtext">vs prev. $501,643.73 &nbsp;|&nbsp; Jun 1 - Aug 31, 2023</div>
+ </div>
+
+ <div class="small-stats">
+   <div class="small-box"><span class="label">Top sales</span><h2>72</h2><span class="label">Mikasa</span></div>
+   <div class="small-box"><span class="label">Best deal</span><h2>$42,300</h2><span class="label">Riotr Inc</span></div>
+   <div class="small-box"><span class="label">Deals</span><h2>96</h2></div>
+   <div class="small-box"><span class="label">Value</span><h2 class="pink-txt">528</h2></div>
+   <div class="small-box"><span class="label">Win rate</span><h2>48%</h2></div>
+ </div>
+</div>
+
+
+<div class="platform-grid">
+ <div class="pf-card"><div class="platform-title"><i class="fa-brands fa-dribbble"></i> Dribbble</div><h3 class="money">$227,450</h3><canvas id="chart1"></canvas></div>
+ <div class="pf-card"><div class="platform-title"><i class="fa-brands fa-instagram"></i> Instagram</div><h3 class="money">$142,823</h3><canvas id="chart2"></canvas></div>
+ <div class="pf-card"><div class="platform-title"><i class="fa-brands fa-behance"></i> Behance</div><h3 class="money">$98,835</h3><canvas id="chart3"></canvas></div>
+ <div class="pf-card"><div class="platform-title"><i class="fa-brands fa-google"></i> Google</div><h3 class="money">$87,028</h3><canvas id="chart4"></canvas></div>
+</div>
+
+</main>
+
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const opts={borderWidth:3,tension:.25,pointRadius:0};
+let m=["Jan","Feb","Mar","Apr","May","Jun"];
+function addChart(id,data,color){
+ new Chart(document.getElementById(id),{
+  type:"line",
+  data:{labels:m,datasets:[{data:data,borderColor:color,...opts}]},
+  options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}
+ });
+}
+addChart("chart1",[40,55,60,80,70,90],"#E84167");
+addChart("chart2",[20,40,55,70,60,45],"#FF759A");
+addChart("chart3",[30,25,40,35,42,50],"#A58FFF");
+addChart("chart4",[25,35,50,60,70,55],"#FFC857");
+</script>
+
+</body>
+</html>
